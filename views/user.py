@@ -5,7 +5,7 @@ from sqlalchemy import select
 from conf import db_session
 from models.user import User
 from schemas.user import UserCreate, UserResponse
-
+from auth.auth import hash_password
 
 router = APIRouter(prefix="/api/v1/users", tags=["users"])
 
