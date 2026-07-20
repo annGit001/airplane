@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 from helper.enums import UserRole
 
 
@@ -19,3 +19,7 @@ class UserResponse(BaseModel):
     age: int | None
     role: UserRole
 
+    model_config = ConfigDict(from_attributes=True)
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str

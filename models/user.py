@@ -1,10 +1,9 @@
 from datetime import datetime,UTC
 
-from sqlalchemy import String, DateTime, Integer
+from sqlalchemy import String, DateTime, Integer, Enum
 from sqlalchemy.orm import Mapped, mapped_column
 from models.base import Model
 from helper.enums import UserRole
-
 
 class User(Model):
     first_name: Mapped[str] = mapped_column(String(50), nullable=False)
@@ -17,4 +16,4 @@ class User(Model):
         default=lambda: datetime.now(UTC)
     )
 
-    role: Mapped[UserRole] = mapped_column(default=UserRole.customer, nullable=False)
+    role: Mapped[UserRole] = mapped_column(Enum(UserRole), default=UserRole.customer, nullable=False)

@@ -7,7 +7,7 @@ class Sections(enum.Enum):
     c = "C"
     d = "D"
 
-class UserRole(enum.Enum):
+class UserRole(str, enum.Enum):
     customer = "customer"
     operator = "operator"
     dispatcher = "dispatcher"

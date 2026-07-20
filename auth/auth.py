@@ -4,10 +4,9 @@ import jwt
 from conf import settings
 from models.user import User
 from datetime import datetime, timedelta, UTC
-from pydantic import SecretStr
+from fastapi import status, HTTPException
 
-
-def hash_password(password: str) -> bytes:
+def hash_password(password: str):
     return bcrypt.hashpw(
         password.encode("utf-8"),
         bcrypt.gensalt()
@@ -63,3 +62,19 @@ def generate_tokens(user: User):
         "refresh_token": create_refresh_token(user),
         "token_type": "bearer"
     }
+
+def verify_refresh_token(token: str):
+    try:
+        payload = decode_jwt(token)
+        if payload.get("type") != "refresh":
+            raise Exception(
+                status_code=401,
+                detail="Invalid token type"
+            )
+        return payload
+
+    except jwt.InvalidTokenError:
+        raise HTTPException(
+        status_code=401,
+        detail="Invalid refresh token"
+        )
